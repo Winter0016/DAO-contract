@@ -53,5 +53,7 @@ This project demonstrates a governance system where all important contract actio
 
         In this scenario, the quorum is 0, so a proposal passes as long as votes “For” > votes “Against”.
 
-        Execution
+    Execution
+        After queue there will be a MIN_DELAY before you can execute proposal, to check MIN_DELAY go to timelock contract there is a call for checking MIN_DELAY
+        After queued the transaction will return bytes32 id from the CallScheduled function , copy that id go to timelock contract and check queue state from function "isOperationReady(bytes32 id),..."
         After the delay, the proposal is executed — the Timelock performs the target transaction (e.g., updating the Box contract).
